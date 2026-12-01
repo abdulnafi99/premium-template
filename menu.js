@@ -7,7 +7,7 @@
 window.SHOP_SETTINGS = {
   name: "Kopi Arka",              // nama kedai (huruf pertama dilukis pada cawan)
   theme: "arc",                   // reka bentuk aktif
-  menuView: "arc",                // paparan menu lalai: "arc" (arka + karusel) atau "grid" (grid 2×2)
+  menuView: "grid",               // paparan menu lalai: "arc" (arka + karusel) atau "grid" (grid 2×2)
   open: "08:00",
   close: "22:00",
   prep: 15,                       // minit masa penyediaan
