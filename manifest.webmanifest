@@ -1,0 +1,13 @@
+{
+  "name": "Kopi Arka",
+  "short_name": "Kopi Arka",
+  "description": "Order, kumpul point dan tebus ganjaran.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#49A56F",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
