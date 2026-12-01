@@ -353,6 +353,7 @@ function renderSettings(){
       <label class="chk" style="margin-top:8px"><input type="checkbox" id="sPre" ${s.preorder ? "checked" : ""}>Pre-order dibuka (boleh pesan untuk masa akan datang)</label></div>
     <div class="card"><h2>Reka bentuk</h2><div class="grid">
       <label class="f">Reka bentuk app<select id="sTheme">${(window.SHOP_THEMES || []).map(t => `<option value="${esc(t.id)}" ${t.id === s.theme ? "selected" : ""}>${esc(t.name)}${t.special ? " ★" : ""} — ${esc(t.desc)}</option>`).join("")}</select></label>
+      <label class="f">Paparan menu lalai<select id="sView"><option value="arc" ${s.menuView !== "grid" ? "selected" : ""}>Arka &amp; karusel</option><option value="grid" ${s.menuView === "grid" ? "selected" : ""}>Grid 2×2</option></select></label>
       <label class="f">Masa setiap banner promosi (saat)<input id="sPi" type="number" min="2" max="20" value="${s.promoInterval || 4}"></label></div></div>
     <div class="card"><h2>Keselamatan</h2><div class="grid"><label class="f">PIN admin (4 digit)<input id="sPin" inputmode="numeric" maxlength="4" value="${esc(s.adminPin || "1234")}"></label></div>
       <p class="muted" style="margin-top:8px">PIN ini hanya halangan ringan dalam pelayar. Untuk kedai sebenar, lindungi data dengan peraturan Firestore (lihat README).</p></div>
@@ -364,7 +365,7 @@ function renderSettings(){
       name: $("#sName").value.trim() || s.name, phone: $("#sPhone").value.trim(), address: $("#sAddr").value.trim(),
       open: $("#sOpen").value || s.open, close: $("#sClose").value || s.close, prep: Math.max(1, +$("#sPrep").value || 15),
       pointPerRM: Math.max(0, +$("#sPpr").value || 0), preorder: $("#sPre").checked,
-      theme: $("#sTheme").value, promoInterval: Math.min(20, Math.max(2, +$("#sPi").value || 4)), adminPin: pin
+      theme: $("#sTheme").value, menuView: $("#sView").value, promoInterval: Math.min(20, Math.max(2, +$("#sPi").value || 4)), adminPin: pin
     });
     if (await save("Tetapan disimpan")) shell();
   };

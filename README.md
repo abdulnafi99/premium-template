@@ -21,8 +21,8 @@ python3 -m http.server 8000
 
 | Fail | Isi |
 |---|---|
-| `index.html` | App: log masuk/daftar, Utama, Menu (arka + karusel), butiran item + add-on, troli, Kod QR + kad cap, Ganjaran, Profil |
-| `admin.html` | PIN, pesanan, edit menu (gambar, add-on), promosi, tetapan (waktu, alamat, telefon, reka bentuk) |
+| `index.html` | App: log masuk/daftar, Utama, Menu (arka + karusel, atau grid 2×2), butiran item + add-on, troli, Kod QR + kad cap, Ganjaran, Profil |
+| `admin.html` | PIN, pesanan, edit menu (gambar, add-on), promosi, tetapan (waktu, alamat, telefon, reka bentuk, paparan menu lalai) |
 | `menu.js` | Data kedai: `SHOP_SETTINGS`, `SHOP_THEMES`, `SHOP_MENU`, `SHOP_PROMOS`, `SHOP_REWARDS` |
 | `core.js` | Dikongsi: storan, auth, ahli, pesanan, lukisan SVG, ikon |
 | `firebase-config.js` | `null` = mod demo; isi untuk guna Firebase |

@@ -221,6 +221,43 @@ input,textarea,select{font:inherit;color:inherit}
 .am-add{margin-top:10px;height:44px;border-radius:999px;background:#fff;color:var(--g3);font-weight:700;font-size:15px;padding:0 22px;display:flex;align-items:center;gap:6px;box-shadow:0 14px 24px -14px rgba(20,60,38,.8)}
 .am-add .ic{width:18px;height:18px;stroke-width:2.4}
 .am-empty{position:absolute;inset:40% 20px auto;text-align:center;color:#fff;z-index:5}
+.am-stage[hidden]{display:none}
+
+/* ---------- pilihan paparan menu ---------- */
+.am-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.am-head > div{min-width:0}
+.vt{display:flex;background:var(--surface);border-radius:999px;padding:3px;flex:none}
+.vt button{width:46px;height:38px;border-radius:999px;display:grid;place-items:center;color:var(--mut);transition:background .3s,color .3s,box-shadow .3s}
+.vt button[aria-pressed="true"]{background:#fff;color:var(--g3);box-shadow:0 6px 12px -8px rgba(30,42,36,.55)}
+.vt .ic{width:20px;height:20px}
+
+/* ================= MENU GRID 2×2 (.mg-*) ================= */
+.mg{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;animation:fade .4s var(--ease)}
+.mg[hidden]{display:none}
+.mg-cats{position:sticky;top:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:14px 20px 10px;background:linear-gradient(#fff 80%,rgba(255,255,255,0));scrollbar-width:none;flex:none}
+.mg-cats::-webkit-scrollbar{display:none}
+.mg-cat{display:flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 6px;border-radius:999px;background:var(--surface);font-weight:600;font-size:14px;white-space:nowrap;flex:none;transition:background .3s,color .3s}
+.mg-cat i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--g3);display:grid;place-items:center}
+.mg-cat i .ic{width:18px;height:18px}
+.mg-cat.on{background:var(--g);color:#fff;box-shadow:var(--shg)}
+.mg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:24px 18px calc(170px + env(safe-area-inset-bottom))}
+.mg-card{position:relative;animation:fup .5s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}}
+.mg-open{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--surface);border-radius:24px;padding:0 14px 14px;transition:transform .2s var(--ease)}
+.mg-open:active{transform:scale(.97)}
+.mg-hero{position:relative;display:block;height:132px;margin-top:-22px}
+.mg-circle{position:absolute;left:50%;bottom:4px;width:104px;height:104px;margin-left:-52px;border-radius:50%;background:var(--g)}
+.mg-circle::after{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--g2);opacity:.6}
+.mg-art{position:absolute;left:50%;bottom:10px;width:94px;height:113px;margin-left:-47px;filter:drop-shadow(0 12px 12px rgba(20,60,38,.28));transition:transform .35s var(--bounce)}
+.mg-open:hover .mg-art{transform:translateY(-4px) rotate(-2deg)}
+.mg-pop{position:absolute;left:0;top:28px;background:#fff;color:var(--car);border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:700;box-shadow:0 4px 10px -6px rgba(30,42,36,.5)}
+.mg-open small{font-size:10px;letter-spacing:.14em;font-weight:600;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-open b{font-size:15.5px;font-weight:700;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.mg-price{color:var(--g);font-weight:800;font-size:16px;margin-top:6px;padding-right:44px}
+.mg-plus{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;box-shadow:var(--shg)}
+.mg-plus .ic{width:20px;height:20px;stroke-width:2.4}
+.mg-plus.pop{animation:bop .35s var(--bounce)}
+.mg-empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 
 /* ================= BUTIRAN ITEM ================= */
 .dt{position:absolute;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
@@ -423,7 +460,15 @@ input,textarea,select{font:inherit;color:inherit}
   <section class="screen" data-screen="home" id="home" aria-label="Utama"></section>
 
   <section class="screen am" data-screen="menu" aria-label="Menu">
-    <header class="am-head"><h1>Menu</h1><p>Leret untuk pilih minuman kegemaran</p></header>
+    <header class="am-head"><div><h1>Menu</h1><p id="amSub">Leret untuk pilih minuman kegemaran</p></div>
+      <div class="vt" role="group" aria-label="Paparan menu">
+        <button data-v="arc" aria-pressed="true" aria-label="Paparan arka"><span data-ic="arc"></span></button>
+        <button data-v="grid" aria-pressed="false" aria-label="Paparan grid 2×2"><span data-ic="grid"></span></button>
+      </div></header>
+    <div class="mg" id="mg" hidden>
+      <div class="mg-cats" id="mgCats" role="tablist" aria-label="Kategori"></div>
+      <div class="mg-grid" id="mgGrid"></div>
+    </div>
     <div class="am-stage" id="amStage" tabindex="0" aria-roledescription="karusel" aria-label="Menu minuman">
       <div class="am-arc" id="amArc" aria-hidden="true"></div>
       <div class="am-cats" id="amCats" role="tablist" aria-label="Kategori"></div>
@@ -516,7 +561,7 @@ function pickupSlots(){
   document.title = D.settings.name || "Kafe";
   $$("[data-letter]").forEach(e => e.textContent = letter());
   $$("[data-shop]").forEach(e => e.textContent = D.settings.name);
-  initLogin(); initMenu(); initNav();
+  initLogin(); initMenu(); initGrid(); initNav();
   try { M = await C.Auth.restore(); } catch (e) { M = null; }
   if (!M && LS.get("arc_guest_v1")) M = guest();
   if (M) enterApp(false); else showLogin();
@@ -662,13 +707,13 @@ function go(t, force){
   const from = TABS.indexOf(tab), to = TABS.indexOf(t);
   $$(".screen").forEach(s => s.classList.remove("on", "from-l", "from-r"));
   const el = $(`[data-screen="${t}"]`);
-  ({ home: renderHome, menu: renderMenuArc, qr: renderQR, rewards: renderRewards, profile: renderProfile })[t]();
+  ({ home: renderHome, menu: renderMenu, qr: renderQR, rewards: renderRewards, profile: renderProfile })[t]();
   void el.offsetWidth;
   el.classList.add("on", to >= from ? "from-r" : "from-l");
   el.scrollTop = 0;
   tab = t;
   $$("#bnav button").forEach(b => { const on = b.dataset.tab === t; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
-  if (t === "menu") requestAnimationFrame(amLayout);
+  if (t === "menu" && menuView() === "arc") requestAnimationFrame(amLayout);
 }
 
 /* ================= HOME ================= */
@@ -802,10 +847,69 @@ function initMenu(){
     e.preventDefault();
   });
 }
-function renderMenuArc(){
+/* ---------- pilihan paparan: arka atau grid 2×2 ---------- */
+const VIEW_KEY = "arc_menu_view_v1";
+const menuView = () => { const v = LS.get(VIEW_KEY, null) || D.settings.menuView || "arc"; return v === "grid" ? "grid" : "arc"; };
+function menuCats(){
   const cats = []; menu().forEach(i => { if (!cats.includes(i.cat)) cats.push(i.cat); });
   AM.cats = cats;
   if (AM.cat >= cats.length) AM.cat = 0;
+  return cats;
+}
+function renderMenu(){
+  const v = menuView();
+  $$(".vt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  $("#amStage").hidden = v !== "arc";
+  $("#mg").hidden = v !== "grid";
+  $("#amSub").textContent = v === "arc" ? "Leret untuk pilih minuman kegemaran" : "Pilih kategori, ketik untuk butiran";
+  if (v === "arc") renderMenuArc(); else renderMenuGrid();
+}
+function setMenuView(v){
+  if (v === menuView()) return;
+  LS.set(VIEW_KEY, v);
+  renderMenu();
+  if (v === "arc") requestAnimationFrame(amLayout);
+}
+function renderMenuGrid(){
+  const cats = menuCats();
+  $("#mgCats").innerHTML = cats.map((c, i) => `<button class="mg-cat ${i === AM.cat ? "on" : ""}" role="tab" aria-selected="${i === AM.cat}" data-c="${i}"><i>${ic(C.catIcon(c))}</i>${esc(c)}</button>`).join("");
+  renderGridItems();
+}
+function renderGridItems(){
+  const items = menu().filter(i => i.cat === AM.cats[AM.cat]);
+  AM.items = items;
+  $("#mgGrid").innerHTML = items.map((it, i) => `<div class="mg-card" style="--d:${i * 50}ms">
+      <button class="mg-open" data-id="${esc(it.id)}" aria-label="${esc(it.name)}, ${rm(it.price)}">
+        <span class="mg-hero"><span class="mg-circle"></span><span class="mg-art">${art(it, letter())}</span>${it.popular ? '<span class="mg-pop">★ Popular</span>' : ""}</span>
+        <small>${esc((it.tag || it.cat || "").toUpperCase())}</small><b>${esc(it.name)}</b><span class="mg-price">${rm(it.price)}</span>
+      </button>
+      <button class="mg-plus" data-add="${esc(it.id)}" aria-label="Tambah ${esc(it.name)}">${ic("plus")}</button>
+    </div>`).join("") || `<p class="mg-empty">Tiada item dalam kategori ini.</p>`;
+}
+function initGrid(){
+  $$(".vt button").forEach(b => b.onclick = () => setMenuView(b.dataset.v));
+  $("#mg").addEventListener("click", e => {
+    const cat = e.target.closest(".mg-cat"), open = e.target.closest(".mg-open"), add = e.target.closest(".mg-plus");
+    if (cat) {
+      const c = +cat.dataset.c; if (c === AM.cat) return;
+      AM.cat = c;
+      $$(".mg-cat").forEach((b, i) => { b.classList.toggle("on", i === c); b.setAttribute("aria-selected", i === c); });
+      const row = $("#mgCats");   // skrol baris cip sahaja (scrollIntoView turut menggeser .app)
+      row.scrollTo({ left: cat.offsetLeft - (row.clientWidth - cat.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      $("#mg").scrollTop = 0;
+      renderGridItems();
+    } else if (open) openDetail(D.menu.find(i => i.id === open.dataset.id));
+    else if (add) {
+      const it = D.menu.find(i => i.id === add.dataset.add);
+      const hasOpts = (it.groups || []).some(g => (g.options || []).some(o => o.active !== false));
+      if (hasOpts) return openDetail(it);   // ada add-on: pilih dulu
+      pushCart(it, {}, [], +it.price || 0, "");
+      add.classList.remove("pop"); void add.offsetWidth; add.classList.add("pop");
+    }
+  });
+}
+function renderMenuArc(){
+  const cats = menuCats();
   $("#amCats").innerHTML = cats.map((c, i) => `<button class="am-cat" role="tab" data-c="${i}" aria-selected="${i === AM.cat}" tabindex="${i === AM.cat ? 0 : -1}"><span class="am-ci">${ic(C.catIcon(c))}</span><span class="am-cl">${esc(c)}</span></button>`).join("");
   amRenderItems();
   amLayout();
@@ -974,18 +1078,21 @@ function addToCart(){
     else Object.entries(s).forEach(([id, q]) => { const o = g.options.find(o => o.id === id); if (o) opts.push(o.name + (q > 1 ? " ×" + q : "")); });
   });
   const note = $("#dtNote").value.trim();
-  const unit = (+it.price || 0) + addonTotal();
-  const key = it.id + "|" + JSON.stringify(DT.sel) + "|" + note;
+  pushCart(it, DT.sel, opts, (+it.price || 0) + addonTotal(), note);
+  closeDetail();
+}
+function pushCart(it, sel, opts, unit, note){
+  const key = it.id + "|" + JSON.stringify(sel) + "|" + note;
   const ex = cart.find(c => c.key === key);
   if (ex) ex.qty++; else cart.push({ key, id: it.id, name: it.name, unit, qty: 1, opts, note, cat: it.cat });
-  saveCart(); closeDetail(); toast(`${it.name} ditambah ke troli`);
+  saveCart(); toast(`${it.name} ditambah ke troli`);
 }
 function saveCart(){ LS.set("arc_cart_v1", cart); updateCart(); }
 function updateCart(){
   const n = cart.reduce((a, c) => a + c.qty, 0), t = cart.reduce((a, c) => a + c.qty * c.unit, 0);
   $("#cbar").classList.toggle("on", n > 0 && !!M);
   $("#cbarTxt").textContent = `${n} item · ${rm(t)}`;
-  if (tab === "menu") amLayout();
+  if (tab === "menu" && menuView() === "arc") amLayout();
 }
 
 /* ================= SHEET ================= */
@@ -1136,7 +1243,7 @@ function openDesigns(){
 }
 
 // dedahkan untuk ujian / sambungan
-window.ArcApp = { renderMenuArc, amLayout, renderArcHome, go, get member(){ return M; } };
+window.ArcApp = { renderMenu, renderMenuGrid, setMenuView, renderMenuArc, amLayout, renderArcHome, go, get member(){ return M; } };
 })();
 </script>
 </body>
