@@ -1,5 +1,5 @@
 /* Service worker — naikkan VERSION setiap kali kemas kini fail app. */
-const VERSION = "arc-v3";
+const VERSION = "arc-v4";
 const SHELL = [
   "./", "index.html", "admin.html", "core.js", "menu.js", "firebase-config.js",
   "vendor/qrcode.js", "manifest.webmanifest", "icon.svg"
