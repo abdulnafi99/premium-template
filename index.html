@@ -269,14 +269,14 @@ input,textarea,select{font:inherit;color:inherit}
 .mg-empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 
 /* ================= BUTIRAN ITEM ================= */
-.dt{position:absolute;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.dt{position:absolute;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;overflow:hidden;overflow:clip;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .dt.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
 .dt-bar{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:8px;padding:calc(10px + var(--sat)) 14px 6px;flex:none}
 .dt-bar button{justify-self:start;display:flex;align-items:center;gap:2px;height:44px;padding:0 16px 0 8px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--ink);background:var(--surface);transition:transform .2s var(--ease)}
 .dt-bar button:active{transform:scale(.95)}
 .dt-bar b{flex:1;text-align:center;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
-.dt-scroll{flex:1;overflow-y:auto;padding-bottom:24px;overscroll-behavior-y:contain}
-.dt-hero{position:relative;height:250px;display:flex;justify-content:center}
+.dt-scroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;padding-bottom:24px;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.dt-hero{position:relative;height:250px;display:flex;justify-content:center;overflow:hidden;overflow:clip;overflow-clip-margin:0}
 .dt-hero::before,.dt-hero::after{content:"";position:absolute;border-radius:50%;background:var(--gl);opacity:.7}
 .dt-hero::before{width:120px;height:120px;left:-40px;top:40px}
 .dt-hero::after{width:80px;height:80px;right:-20px;top:10px}
@@ -295,9 +295,9 @@ input,textarea,select{font:inherit;color:inherit}
 .grp-h b{font-size:15.5px}
 .grp-h small{font-size:12px;color:var(--mut);background:var(--surface);border-radius:999px;padding:3px 9px}
 .grp-h small.req{color:var(--g3);background:var(--gl)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;border-radius:999px;border:1.5px solid var(--line);padding:0 16px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;background:#fff;transition:background .25s,border-color .25s,color .25s}
-.chip small{font-weight:500;color:var(--mut);transition:color .25s}
+.chips{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.chip{min-width:0;min-height:52px;border-radius:18px;border:1.5px solid var(--line);padding:8px 10px;font-weight:600;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow-wrap:anywhere;background:#fff;transition:background .25s,border-color .25s,color .25s,transform .2s var(--ease)}
+.chip small{font-size:12px;font-weight:500;color:var(--mut);transition:color .25s;white-space:nowrap}
 .chip.on{background:var(--g);border-color:var(--g);color:#fff}
 .chip:active,.mg-plus:active,.icon-btn:active,.am-add:active,.qty button:not([disabled]):active,.sh-x:active,.mg-cat:active,.vt button:active,.am-arw:not([disabled]):active,.ah-short button:active .bx{transform:scale(.92)}
 .chip,.mg-plus,.icon-btn,.am-add,.qty button,.sh-x,.mg-cat,.vt button,.am-arw,.ah-short .bx{transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s}
@@ -326,7 +326,7 @@ input,textarea,select{font:inherit;color:inherit}
 .sh-h{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 8px;flex:none}
 .sh-h h2{font-size:20px;font-weight:800}
 .sh-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface)}
-.sh-body{overflow-y:auto;padding:0 20px 8px;flex:1;overscroll-behavior-y:contain}
+.sh-body{overflow-x:hidden;overflow-y:auto;padding:0 20px 8px;flex:1;min-height:0;overscroll-behavior:contain;touch-action:pan-y}
 .sh-foot{padding:12px 20px max(16px,calc(var(--sab) + 6px));flex:none}
 .cl{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .cl .th{width:54px;height:60px;flex:none;background:var(--gl);border-radius:16px;padding:4px}
@@ -1064,7 +1064,7 @@ function renderGroups(){
     const opts = (g.options || []).filter(o => o.active !== false);
     if (!opts.length) return "";
     if (g.type === "single") return `<div class="grp"><div class="grp-h"><b>${esc(g.name)}</b><small class="${g.required ? "req" : ""}">${g.required ? "Wajib · pilih satu" : "Pilihan · pilih satu"}</small></div>
-      <div class="chips" role="radiogroup" aria-label="${esc(g.name)}">${opts.map(o => `<button class="chip ${DT.sel[g.id] === o.id ? "on" : ""}" role="radio" aria-checked="${DT.sel[g.id] === o.id}" data-g="${esc(g.id)}" data-o="${esc(o.id)}">${esc(o.name)}${+o.price ? `<small>+${rm(o.price)}</small>` : ""}</button>`).join("")}</div></div>`;
+      <div class="chips" style="--n:${opts.length <= 3 ? opts.length : 2}" role="radiogroup" aria-label="${esc(g.name)}">${opts.map(o => `<button class="chip ${DT.sel[g.id] === o.id ? "on" : ""}" role="radio" aria-checked="${DT.sel[g.id] === o.id}" data-g="${esc(g.id)}" data-o="${esc(o.id)}">${esc(o.name)}${+o.price ? `<small>+${rm(o.price)}</small>` : ""}</button>`).join("")}</div></div>`;
     const sel = DT.sel[g.id], tot = Object.values(sel).reduce((a, b) => a + b, 0);
     return `<div class="grp"><div class="grp-h"><b>${esc(g.name)}</b><small>Pilih banyak${g.max ? ` · maks ${g.max}` : ""}</small></div>
       ${opts.map(o => { const q = sel[o.id] || 0, mx = o.max || 99; const canAdd = q < mx && (!g.max || tot < g.max);
